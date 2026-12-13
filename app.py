@@ -40,7 +40,7 @@ elif page=="Transaction Intelligence":
     st.download_button("Export filtered transactions CSV",d.to_csv(index=False),"filtered_transactions.csv","text/csv")
 elif page=="Risk Monitoring":
     st.subheader("Analytical review candidates"); st.caption("Statistical flags support investigation; they do not establish fraud or regulatory status.")
-    st.metric("Flagged transactions",len(risks)); st.dataframe(risks,use_container_width=True)
+    st.metric("Flagged transactions",risks.transaction_id.nunique()); st.dataframe(risks,use_container_width=True)
     if len(risks):
         c1,c2=st.columns(2)
         c1.plotly_chart(px.histogram(risks,x="risk_indicator",title="Review indicator categories"),use_container_width=True)
