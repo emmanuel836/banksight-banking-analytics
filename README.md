@@ -69,3 +69,7 @@ See [docs/architecture.md](docs/architecture.md), [docs/methodology.md](docs/met
 ## Dashboard screenshots
 
 The dashboard runs locally from generated data. To capture portfolio screenshots, open `http://localhost:8501` after launching Streamlit and save the views under `docs/screenshots/`.
+
+## Appearance and accessibility
+
+The dashboard defaults to dark mode and provides a **Use light theme** switch at the top of the sidebar. The selection is stored in Streamlit session state and the `theme_mode` URL parameter, so it survives reruns and can be restored after a refresh. Shared light/dark color tokens style controls, KPI values, Plotly charts, tables, focus rings, and status messages. Contrast ratios for primary text, muted text, buttons, and alert labels are checked by `tests/test_theme.py`; this is a practical accessibility improvement, not a claim of WCAG certification.
