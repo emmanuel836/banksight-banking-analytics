@@ -1,0 +1,3 @@
+# Analytical methodology
+
+Transaction values are UGX activity and not profitability. Cash deposit and withdrawal values are summed separately; the net of these two categories is labeled narrowly and does not include transfer legs. Risk screens use a configurable empirical 99.5th percentile amount screen, Tukey IQR upper fence (default 1.5 × IQR), absolute amount Z-score above 3, and five or more events in a rolling one-hour customer window. Thresholds are illustrative, not regulatory. Customer RFM is based on last observed transaction, row frequency, and sum of amounts; the descriptive segments are not profitability or creditworthiness scores. All analysis is based on fictional data with no ground-truth fraud label used in detection.
