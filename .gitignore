@@ -7,9 +7,8 @@ __pycache__/
 *.sqlite
 *.db
 .ipynb_checkpoints/
-data/raw/*.csv
-data/processed/*.csv
-data/processed/*.json
+data/raw/
+data/processed/
 reports/*.pdf
 reports/*.csv
 *.png
