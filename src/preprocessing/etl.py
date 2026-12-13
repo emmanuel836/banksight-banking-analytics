@@ -6,7 +6,7 @@ logging.basicConfig(level=logging.INFO)
 LOG=logging.getLogger("banksight.etl")
 
 def run_etl(raw_dir=RAW, db_path=DB_PATH):
-    expected={"customers":{"customer_id","customer_type"},"accounts":{"account_id","customer_id","account_type"},"transactions":{"transaction_id","customer_id","account_id","transaction_datetime","amount_ugx","balance_before_ugx","balance_after_ugx"}}
+    expected={"customers":{"customer_id","customer_type"},"accounts":{"account_id","customer_id","account_type"},"transactions":{"transaction_id","customer_id","account_id","transaction_datetime","amount_ugx","balance_before_ugx","balance_after_ugx","direction","reference"}}
     frames={}
     for table,cols in expected.items():
         path=raw_dir/f"{table}.csv"
@@ -19,6 +19,7 @@ def run_etl(raw_dir=RAW, db_path=DB_PATH):
     duplicates=tx.duplicated(subset=["transaction_id"],keep="first")
     duplicate_rows=tx.loc[duplicates].copy(); duplicate_rows["rejection_reason"]="duplicate_transaction_id;"
     tx=tx.loc[~duplicates].copy().reset_index(drop=True)
+    duplicate_references=tx.reference.astype("string").duplicated(keep="first")
     tx["transaction_datetime"]=pd.to_datetime(tx.transaction_datetime,errors="coerce")
     tx["amount_ugx"]=pd.to_numeric(tx.amount_ugx,errors="coerce")
     tx["rejection_reason"]=""
@@ -26,6 +27,8 @@ def run_etl(raw_dir=RAW, db_path=DB_PATH):
         (tx.customer_id.ne(tx.account_id.map(a.set_index("account_id").customer_id)),"account_customer_mismatch"),
         (~tx.customer_id.isin(c.customer_id),"unknown_customer"),
         (pd.to_numeric(tx.balance_before_ugx,errors="coerce").isna()|pd.to_numeric(tx.balance_after_ugx,errors="coerce").isna(),"invalid_balance"),
+        (tx.reference.isna()|tx.reference.astype("string").str.strip().eq(""),"invalid_reference"),
+        (duplicate_references,"duplicate_transaction_reference"),
         (pd.to_numeric(tx.balance_after_ugx,errors="coerce").ne(pd.to_numeric(tx.balance_before_ugx,errors="coerce")+pd.to_numeric(tx.amount_ugx,errors="coerce").where(tx.direction.eq("Credit"),-pd.to_numeric(tx.amount_ugx,errors="coerce"))),"balance_math_mismatch")]
     for mask,reason in checks: tx.loc[mask,"rejection_reason"]+=reason+";"
     invalid_rejected=tx[tx.rejection_reason.ne("")].copy()
