@@ -12,3 +12,4 @@ data/processed/
 reports/*.pdf
 reports/*.csv
 *.png
+!docs/screenshots/ui-audit/*.png

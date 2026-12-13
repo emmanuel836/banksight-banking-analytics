@@ -9,7 +9,7 @@ from src.analytics.metrics import transaction_metrics, branch_performance
 from src.reporting.exports import management_pdf
 from src.visualization.theme import style_dataframe, style_plotly, theme_css
 ROOT=Path(__file__).parent; DATA=ROOT/"data/processed"
-st.set_page_config(page_title="BankSight",page_icon="🏦",layout="wide")
+st.set_page_config(page_title="BankSight",page_icon=":material/account_balance:",layout="wide")
 light_mode=st.sidebar.toggle("Use light theme",key="theme_mode",bind="query-params",persist_state="session")
 theme_mode="light" if light_mode else "dark"
 st.sidebar.caption(f"Current appearance: {theme_mode.title()}")
@@ -35,7 +35,7 @@ if branch!="All branches": d=d[d.branch.eq(branch)]
 complete=d[d.status.eq("Completed")]; risks=detect_risks(d)
 if page=="Executive Overview":
     m=transaction_metrics(d); cols=st.columns(6)
-    for col,label,val in zip(cols,["Transactions","Transaction value","Cash deposits","Cash withdrawals","Active customers","Risk flags"],[f"{m['transactions']:,}",f"UGX {m['transaction_value_ugx']:,.0f}",f"UGX {m['deposits_ugx']:,.0f}",f"UGX {m['withdrawals_ugx']:,.0f}",f"{m['active_customers']:,}",f"{len(risks):,}"]): col.metric(label,val)
+    for col,label,val in zip(cols,["Transactions","Transaction value","Cash deposits","Cash withdrawals","Active customers","Flagged transactions"],[f"{m['transactions']:,}",f"UGX {m['transaction_value_ugx']:,.0f}",f"UGX {m['deposits_ugx']:,.0f}",f"UGX {m['withdrawals_ugx']:,.0f}",f"{m['active_customers']:,}",f"{risks.transaction_id.nunique():,}"]): col.metric(label,val)
     trend=complete.assign(day=complete.transaction_datetime.dt.date).groupby("day").size().rename("Transactions").reset_index()
     render_chart(px.line(trend,x="day",y="Transactions",title="Daily transaction activity"),"Daily completed transaction activity over the selected period")
     render_chart(px.bar(branch_performance(complete),x="branch",y="transaction_value_ugx",title="Branch transaction value (not revenue)"),"Recorded transaction value by branch; values are not profit")

@@ -17,3 +17,5 @@ def test_theme_css_defines_mode_and_focus_state():
     assert "color-scheme: dark" in dark
     assert "focus-visible" in light and "--bs-focus" in dark
     assert "text-overflow: clip" in light and "overflow-wrap: anywhere" in dark
+    assert ".modebar .modebar-btn path" in light
+    assert "fill: var(--bs-text)" in dark

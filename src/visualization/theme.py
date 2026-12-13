@@ -84,6 +84,12 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 .stApp button {{ color: var(--bs-button-text) !important; background-color: var(--bs-button) !important; border-color: var(--bs-border) !important; font-weight: 600 !important; }}
 .stApp button:hover {{ filter: brightness(1.12); }}
 .stApp button:disabled {{ color: var(--bs-muted) !important; background-color: var(--bs-surface-alt) !important; opacity: 1 !important; }}
+.stApp .modebar {{ background-color: var(--bs-surface-alt) !important; border: 1px solid var(--bs-border); border-radius: 0.4rem; padding: 0.15rem; }}
+.stApp .modebar .modebar-btn {{ color: var(--bs-text) !important; background-color: var(--bs-surface-alt) !important; border: 1px solid transparent !important; opacity: 1 !important; }}
+.stApp .modebar .modebar-btn svg, .stApp .modebar .modebar-btn path {{ fill: var(--bs-text) !important; color: var(--bs-text) !important; opacity: 1 !important; }}
+.stApp .modebar .modebar-btn:hover, .stApp .modebar .modebar-btn.active {{ background-color: var(--bs-page) !important; border-color: var(--bs-border) !important; }}
+.stApp .modebar .modebar-btn:focus-visible {{ outline: 3px solid var(--bs-focus) !important; outline-offset: 1px !important; }}
+.stApp .modebar .modebar-btn:disabled {{ color: var(--bs-muted) !important; background-color: var(--bs-surface-alt) !important; opacity: 1 !important; }}
 .stApp button:focus-visible, .stApp input:focus-visible, .stApp [role="combobox"]:focus-visible {{ outline: 3px solid var(--bs-focus) !important; outline-offset: 2px !important; }}
 .stApp input, .stApp textarea, .stApp [role="combobox"], .stApp [data-baseweb="select"] > div {{
   color: var(--bs-text) !important; background-color: var(--bs-surface) !important; border-color: var(--bs-border) !important;
@@ -105,6 +111,7 @@ def style_dataframe(frame, mode: str):
     styles = [
         {"selector": "th", "props": [("background-color", palette["surface_alt"]), ("color", palette["text"]), ("border-color", palette["border"])]},
         {"selector": "td", "props": [("background-color", palette["surface"]), ("color", palette["text"]), ("border-color", palette["border"])]},
+        {"selector": "tbody tr:nth-child(even) td", "props": [("background-color", palette["surface_alt"]), ("color", palette["text"])]},
         {"selector": "", "props": [("color", palette["text"]), ("background-color", palette["surface"])]},
     ]
     return frame.style.set_table_styles(styles)
